@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+  "name": "demo",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "keep_vars": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./public",
+    "run_worker_first": true
+  }
+}
