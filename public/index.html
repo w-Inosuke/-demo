@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PixCAC · 镜头像差校正</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="wordmark"><span class="brand-icon" aria-hidden="true"></span>PixCAC</div>
+      <p class="device" id="device" role="status"><span class="device-dot" aria-hidden="true"></span><span id="device-text">正在连接本机 GPU</span></p>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>镜头像差校正</h1>
+      <p>使用本机 GPU 处理照片，对照原图和恢复结果。</p>
+    </div>
+
+    <div class="workspace">
+      <section class="controls" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">输入图片</h2>
+        <button class="upload" id="pick-image" type="button">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>选择图片</strong>
+          <span>也可以拖放到这里</span>
+        </button>
+        <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff" hidden>
+        <p class="file-types">JPG、PNG、WebP、BMP、TIFF</p>
+        <button type="button" class="sample" id="use-sample">载入内置样图</button>
+
+        <div class="selected-file">
+          <span class="file-icon" aria-hidden="true"></span>
+          <div><p id="filename">尚未选择图片</p><p id="file-details"></p></div>
+        </div>
+        <button class="restore" id="restore" type="button" disabled>开始校正 <span aria-hidden="true">→</span></button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="comparison" aria-label="原图和恢复图对照">
+        <figure>
+          <figcaption><h2>原图</h2><span class="image-meta" id="original-meta"></span></figcaption>
+          <div class="canvas">
+            <img id="original" alt="待校正的原图" hidden>
+            <div class="empty" id="original-empty">
+              <span class="frame-icon" aria-hidden="true"></span>
+              <p>选择一张图片进行预览</p>
+            </div>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><h2>恢复图</h2><span id="timing" class="timing" hidden></span></figcaption>
+          <div class="canvas">
+            <img id="result" alt="校正后的恢复图" hidden>
+            <div class="empty" id="result-empty">
+              <span class="focus-icon" aria-hidden="true"></span>
+              <p id="result-state">点击「开始校正」生成结果</p>
+            </div>
+          </div>
+          <a class="download" id="download" hidden>下载恢复图 <span aria-hidden="true">↓</span></a>
+        </figure>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
